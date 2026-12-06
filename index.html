@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f3" />
+    <title>Neighborly — Find your people nearby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Neighborly home">
+          <span class="brand-mark" aria-hidden="true">n</span>
+          <span>neighborly<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="neighborhood-switcher">
+          <span class="eyebrow">YOUR NEIGHBORHOOD</span>
+          <button class="neighborhood-button" type="button" data-action="switch-neighborhood">
+            <span class="neighborhood-pin">⌖</span>
+            <span><strong>Maplewood</strong><small>Portland, OR</small></span>
+            <span class="switch-chevron">⌄</span>
+          </button>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <span class="eyebrow nav-label">YOUR SPACE</span>
+          <button class="nav-item active" type="button" data-view="home">
+            <span class="nav-icon">⌂</span> Home
+          </button>
+          <button class="nav-item" type="button" data-view="explore">
+            <span class="nav-icon">◎</span> Explore
+          </button>
+          <button class="nav-item" type="button" data-view="events">
+            <span class="nav-icon">▦</span> Events <span class="nav-count">3</span>
+          </button>
+          <button class="nav-item" type="button" data-view="directory">
+            <span class="nav-icon">⌕</span> Local directory
+          </button>
+          <button class="nav-item" type="button" data-view="map">
+            <span class="nav-icon">⌖</span> Community map
+          </button>
+
+          <span class="eyebrow nav-label community-label">COMMUNITY</span>
+          <button class="nav-item" type="button" data-view="safety">
+            <span class="nav-icon">♡</span> Safety &amp; alerts
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="invite-card">
+          <span class="invite-sparkle">✳</span>
+          <strong>Good things grow<br />when we show up.</strong>
+          <p>Invite a neighbor to join your community.</p>
+          <button type="button" class="invite-button" data-action="invite">Invite a neighbor <span>↗</span></button>
+        </div>
+        <button class="profile-button" type="button" data-action="account">
+          <span class="avatar avatar-user" id="profile-avatar">?</span>
+          <span class="profile-name"><strong id="profile-name">Guest mode</strong><small id="profile-detail">Create a profile</small></span>
+          <span class="profile-more">···</span>
+        </button>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">n</span> neighborly<span class="brand-period">.</span></div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="global-search" type="search" placeholder="Search people, places, events..." autocomplete="off" />
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="top-actions">
+            <button type="button" class="icon-button notification-button" aria-label="Notifications" data-action="notifications">
+              ♧<span class="notification-dot"></span>
+            </button>
+            <button type="button" class="button button-outline top-create" data-action="create-event"><span>＋</span> Create event</button>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <div class="page-heading">
+            <div>
+              <p class="date-line" id="date-line">MONDAY, MAY 20</p>
+              <h1 id="page-title">Good morning, Jordan <span class="wave">✳</span></h1>
+              <p class="page-subtitle" id="page-subtitle">A little closer to home. Here's what's happening around you.</p>
+            </div>
+            <button class="button button-alert" type="button" data-action="report">
+              <span class="alert-icon">!</span> Report an alert
+            </button>
+          </div>
+
+          <div id="view" aria-live="polite"></div>
+          <footer class="privacy-note"><span>♧</span> Your exact address is never shown to neighbors. <button type="button" data-action="privacy">How privacy works</button></footer>
+        </div>
+      </main>
+    </div>
+    <div id="modal-root"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
