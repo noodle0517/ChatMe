@@ -16,7 +16,7 @@ Create a simple profile from the profile button in the sidebar. It is saved only
 
 ## Deploy to GitHub Pages
 
-The GitHub Actions workflow publishes the site at [https://noodle0517.github.io/ChatMe/](https://noodle0517.github.io/ChatMe/) whenever changes are pushed to `main`, and enables Pages during the first deployment. If the workflow cannot enable Pages, open the repository's **Settings → Pages** and set the build and deployment source to **GitHub Actions**. You can also start a deployment from the **Actions** tab with **Run workflow**.
+The GitHub Actions workflow publishes the site at [https://noodle0517.github.io/ChatMe/](https://noodle0517.github.io/ChatMe/) whenever changes are pushed to `main`. Before the first deployment, open the repository's **Settings → Pages** and set the build and deployment source to **GitHub Actions**. Then run the workflow from the **Actions** tab, or push another change to `main`.
 
 ## Optional: Supabase accounts and shared map locations
 
